@@ -26,3 +26,17 @@ test('workshop conflicts are detected without treating adjacent talks as overlap
   assert.equal(conflicts(geometry, events.filter(event => event.id === 'haskell-intro-tutorial')).length, 1);
   assert.equal(conflicts(geometry, [geometry]).length, 0);
 });
+
+test('explorer includes the full English main programme and requested sessions', () => {
+  assert.ok(events.filter(event => event.kind === 'Talk').length >= 100);
+  for (const id of ['dweb-meetup-40c3', 'build-your-own-satellite-ground-station', 'beginner-friendly-reticulum-home-lora-gateway-in-a-cat-lamp', 'dabao-board-walkthrough-hello-world-secure-computi', 'software-defined-radio-capture-the-signal-sdrcts']) {
+    const event = events.find(item => item.id === id);
+    assert.ok(event, id);
+    assert.ok(event.room.length > 3);
+  }
+  const satellite = events.find(event => event.id === 'build-your-own-satellite-ground-station');
+  assert.ok(satellite.registration.includes('EUR 80'));
+  const lamp = events.find(event => event.id === 'beginner-friendly-reticulum-home-lora-gateway-in-a-cat-lamp');
+  assert.equal(lamp.start, '00:30');
+  assert.ok(lamp.registration.includes('Confirm'));
+});

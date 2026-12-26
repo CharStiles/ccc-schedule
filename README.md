@@ -5,10 +5,25 @@
 Run `npm install`, then `npm run dev` and open the local URL printed by Vite.
 Run `npm test` for event-data checks and `npm run build` for a production build.
 
-The website includes 21 curated events, searchable speaker bios with source links,
-day and topic filters, persistent saved picks, overlap warnings, JSON export,
-and workshop registration notes. This is a checked snapshot, not a live feed.
-Mixed-language workshops are hidden unless explicitly enabled.
+Live website: https://charstiles.github.io/ccc-schedule/
+
+The explorer includes 129 English-listed main-programme talks plus selected
+community sessions, including DWeb, Reticulum cat-lamp, TinyGS, Dabao, and SDRCTS.
+German-only main-programme talks are excluded. Mixed English/German community
+events are shown by default, with English-instruction uncertainty noted.
+This is a snapshot, not the complete community programme or a live feed.
+Run `node import-programme.js` to refresh the main-programme snapshot.
+
+Locations, speaker profile links, filters, saved picks, overlap warnings,
+JSON export, and workshop booking notes are included. Save buttons work on mobile.
+Favorites are stored in the current browser. The copy-link control transfers
+selected IDs to another device; it does not provide automatic remote sync or
+change favorites in the official CCC Hub. No backend or account is required.
+
+Cat-lamp is officially listed as Day 3, 00:30-02:30, with no confirming calendar
+timestamp. Confirm its time and date with the organizer. Its kit costs EUR 70.
+TinyGS is Dec 28, 16:30-18:30; buy a EUR 80 kit to guarantee a seat and arrive early.
+Hackertours require separate booking and checking each tour's language.
 
 **December 27-30, 2026 | Hamburg Messe | All times CET (UTC+1)**
 
